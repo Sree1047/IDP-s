@@ -1,0 +1,33 @@
+name: capstone-tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      browser:
+        description: chrome or edge
+        default: chrome
+
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python tools/create_facilities_excel.py
+      - run: python tools/create_test_db.py
+      - name: Run Behave suite (3 appointments in parallel)
+        run: python run_tests.py --browser ${{ github.event.inputs.browser || 'chrome' }}
+        env:
+          REQRES_API_KEY: ${{ secrets.REQRES_API_KEY }}
+      - name: Run Robot suite
+        run: robot --pythonpath . --variable BROWSER:${{ github.event.inputs.browser || 'chrome' }} --outputdir reports/robot robot
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reports
+          path: reports/
