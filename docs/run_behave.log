@@ -1,0 +1,94 @@
+﻿USING RUNNER: behave.runner:Runner
+@prerequisites
+Feature: Collect user data from the web table and create the user through the API # features/01_user_api.feature:2
+
+  Scenario: Name from DemoQA web table is absent in GET responses and a user is created via POST  # features/01_user_api.feature:4
+    Given I read the first name and last name from the first row of the web table                 # features/steps/user_api_steps.py:13
+python : 2026-11-30 17:08:06,543 [28440] INFO web - Opening https://demoqa.com/webtables
+At line:3 char:1
++ python run_tests.py --browser edge 2>&1 | Out-File docs\run_behave.lo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (2026-11-30 17:0...a.com/webtables:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+2026-11-30 17:08:09,787 [28440] INFO steps - Web table name: Cierra Vega
+    When I fetch the users from all configured API pages                                          # features/steps/user_api_steps.py:24
+2026-11-30 17:08:09,893 [28440] INFO api - GET http://127.0.0.1:8099/api/users?page=1 -> 200
+2026-11-30 17:08:09,909 [28440] INFO api - GET http://127.0.0.1:8099/api/users?page=2 -> 200
+    Then the name should not be present in any of the API responses                               # features/steps/user_api_steps.py:31
+    When I create a user through the POST API with that name                                      # features/steps/user_api_steps.py:38
+2026-11-30 17:08:09,926 [28440] INFO api - POST http://127.0.0.1:8099/api/users/ -> 201
+    Then the user is created and its ID is stored and printed                                     # features/steps/user_api_steps.py:43
+
+@prerequisites
+Feature: Enter the stored ID inside a frame # features/02_frames.feature:2
+
+  Scenario: Stored user ID is typed into the text box of the iframe  # features/02_frames.feature:4
+    Given I open the frames page                                     # features/steps/frames_steps.py:9
+2026-11-30 17:08:19,498 [28440] INFO web - Opening https://demo.automationtesting.in/Frames.html
+    When I enter the stored ID in the frame text box                 # features/steps/frames_steps.py:15
+    Then the frame text box contains the stored ID                   # features/steps/frames_steps.py:26
+
+2 features passed, 0 failed, 0 skipped
+2 scenarios passed, 0 failed, 0 skipped
+8 steps passed, 0 failed, 0 skipped
+Took 0min 15.057s
+USING RUNNER: behave.runner:Runner
+@appointment
+Feature: Make a CURA appointment for a facility # features/03_appointment.feature:2
+
+  Scenario: Book an appointment for the facility on a future date                               # features/03_appointment.feature:6
+    Given I am logged in to the CURA Healthcare service                                         # features/steps/appointment_steps.py:9
+USING RUNNER: behave.runner:Runner
+@appointment
+Feature: Make a CURA appointment for a facility # features/03_appointment.feature:2
+
+  Scenario: Book an appointment for the facility on a future date                               # features/03_appointment.feature:6
+    Given I am logged in to the CURA Healthcare service                                         # features/steps/appointment_steps.py:9
+USING RUNNER: behave.runner:Runner
+@appointment
+Feature: Make a CURA appointment for a facility # features/03_appointment.feature:2
+
+  Scenario: Book an appointment for the facility on a future date                               # features/03_appointment.feature:6
+    Given I am logged in to the CURA Healthcare service                                         # features/steps/appointment_steps.py:9
+2026-11-30 17:08:36,243 [16580] INFO web - Opening https://katalon-demo-cura.herokuapp.com
+2026-11-30 17:08:39,606 [20044] INFO web - Opening https://katalon-demo-cura.herokuapp.com
+2026-11-30 17:08:42,577 [24464] INFO web - Opening https://katalon-demo-cura.herokuapp.com
+    When I book an appointment for the selected facility with the stored name and ID as comment # features/steps/appointment_steps.py:14
+2026-11-30 17:08:44,602 [16580] INFO appointment - Booking: {'facility': 'Hongkong CURA Healthcare Center', 
+'readmission': 'No', 'program': 'Medicaid', 'visit_date': '15/12/2026', 'comment': 'Cierra Vega 197'}
+    When I book an appointment for the selected facility with the stored name and ID as comment # features/steps/appointment_steps.py:14
+2026-11-30 17:08:46,355 [20044] INFO appointment - Booking: {'facility': 'Seoul CURA Healthcare Center', 
+'readmission': 'Yes', 'program': 'None', 'visit_date': '20/12/2026', 'comment': 'Cierra Vega 197'}
+    Then the appointment confirmation page shows the entered details                            # features/steps/appointment_steps.py:20
+    And a snapshot of the confirmation page is captured                                         # features/steps/appointment_steps.py:25
+2026-11-30 17:08:47,788 [16580] INFO web - Screenshot saved: C:\Users\SR20694504\Desktop\IDP's\IDP's - 
+2\Python-Selenium-Rest Assured - Capstone Project 2 - B1 S2\reports\screenshots\confirmation_Hongkong_1796038727629.png
+    Then the appointment confirmation page shows the entered details                            # features/steps/appointment_steps.py:20
+    When I book an appointment for the selected facility with the stored name and ID as comment # features/steps/appointment_steps.py:14
+2026-11-30 17:08:49,231 [24464] INFO appointment - Booking: {'facility': 'Tokyo CURA Healthcare Center', 
+'readmission': 'Yes', 'program': 'Medicare', 'visit_date': '10/12/2026', 'comment': 'Cierra Vega 197'}
+    And a snapshot of the confirmation page is captured                                         # features/steps/appointment_steps.py:25
+2026-11-30 17:08:49,764 [20044] INFO web - Screenshot saved: C:\Users\SR20694504\Desktop\IDP's\IDP's - 
+2\Python-Selenium-Rest Assured - Capstone Project 2 - B1 S2\reports\screenshots\confirmation_Seoul_1796038729603.png
+    Then the appointment confirmation page shows the entered details                            # features/steps/appointment_steps.py:20
+    And a snapshot of the confirmation page is captured                                         # features/steps/appointment_steps.py:25
+2026-11-30 17:08:51,425 [24464] INFO web - Screenshot saved: C:\Users\SR20694504\Desktop\IDP's\IDP's - 
+2\Python-Selenium-Rest Assured - Capstone Project 2 - B1 S2\reports\screenshots\confirmation_Tokyo_1796038731219.png
+
+1 feature passed, 0 failed, 0 skipped
+1 scenario passed, 0 failed, 0 skipped
+4 steps passed, 0 failed, 0 skipped
+Took 0min 19.835s
+
+1 feature passed, 0 failed, 0 skipped
+1 scenario passed, 0 failed, 0 skipped
+4 steps passed, 0 failed, 0 skipped
+Took 0min 17.946s
+
+1 feature passed, 0 failed, 0 skipped
+1 scenario passed, 0 failed, 0 skipped
+4 steps passed, 0 failed, 0 skipped
+Took 0min 21.468s
+Report successfully generated to C:\Users\SR20694504\Desktop\IDP's\IDP's - 2\Python-Selenium-Rest Assured - Capstone Project 2 - B1 S2\reports\allure-report
+Allure report: reports/allure-report/index.html (open with: allure open reports/allure-report)
