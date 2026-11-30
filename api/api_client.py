@@ -18,7 +18,7 @@ log = get_logger("api")
 
 class ApiClient:
     def __init__(self):
-        self.base_url = Config.get("api", "base_url")
+        self.base_url = os.environ.get("REQRES_BASE_URL") or Config.get("api", "base_url")
         self.timeout = Config.get_int("waits", "api_timeout")
         self.max_retries = Config.get_int("api", "max_retries")
         self.session = requests.Session()

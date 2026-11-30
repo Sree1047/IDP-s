@@ -39,4 +39,8 @@ robot --pythonpath . --variable BROWSER:chrome --outputdir reports\robot robot  
 ## Data sources used
 Excel (facilities), CSV (expected status per API page), SQLite (comment template), JSON (name/ID hand-off), INI config (URLs, credentials, query params).
 
+## Offline / quota-free verification
+`python tools\mock_reqres.py` starts a local stand-in for reqres.in; then `set REQRES_BASE_URL=http://127.0.0.1:8099`
+before running `run_tests.py` or `robot`. Leave `REQRES_BASE_URL` unset to hit the real API.
+
 `features/99_failure_demo.feature` fails on purpose to prove failure screenshots; it is not part of `run_tests.py`.
